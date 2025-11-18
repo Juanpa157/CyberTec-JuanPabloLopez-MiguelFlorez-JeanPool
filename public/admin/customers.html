@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestión de Clientes • CyberTec</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/admin-customers.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="admin-topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo">⚡</span>
+        <div class="brand-text">
+          <strong>CyberTec</strong>
+          <small>Admin Panel</small>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search">
+          <input type="text" placeholder="Buscar clientes, correos..." id="searchInput" />
+          <span class="icon">🔎</span>
+        </div>
+
+        <button class="icon-btn" data-tip="Notificaciones">🔔<span class="dot"></span></button>
+        <button class="icon-btn" data-tip="Modo oscuro" id="toggleTheme">🌓</button>
+
+        <div class="avatar">
+          <img src="https://i.pravatar.cc/48?img=12" alt="admin"/>
+          <span class="name">Juan Pablo</span>
+        </div>
+        <a class="logout" href="dashboard.html">Salir</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav">
+        <a class="nav-item" href="dashboard.html">📊 Dashboard</a>
+        <a class="nav-item" href="inventory.html">📦 Inventario</a>
+        <a class="nav-item" href="catalog.html">🛒 Catálogo</a>
+        <a class="nav-item" href="add-product.html">➕ Nuevo Producto</a>
+        <a class="nav-item" href="#">💰 Ventas</a>
+        <a class="nav-item active" href="customers.html">👥 Clientes</a>
+        <a class="nav-item" href="reports.html">📈 Reportes</a>
+        <a class="nav-item" href="#">⚙️ Configuración</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-card">
+          <div class="mini-title">Clientes Activos</div>
+          <div class="mini-value">3,456</div>
+          <div class="mini-bar"><span style="width:85%"></span></div>
+        </div>
+        <div class="version">v2.2.0</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Stats -->
+      <section class="customers-stats">
+        <article class="stat-card stat-primary">
+          <div class="stat-number" data-count="3456">0</div>
+          <div class="stat-label">Total Clientes</div>
+        </article>
+
+        <article class="stat-card stat-success">
+          <div class="stat-number" data-count="2890">0</div>
+          <div class="stat-label">Clientes Activos</div>
+        </article>
+
+        <article class="stat-card stat-warning">
+          <div class="stat-number" data-count="456">0</div>
+          <div class="stat-label">Nuevos Este Mes</div>
+        </article>
+
+        <article class="stat-card stat-info">
+          <div class="stat-number" data-count="110">0</div>
+          <div class="stat-label">VIP</div>
+        </article>
+      </section>
+
+      <!-- Filters and Actions -->
+      <section class="card">
+        <div class="card-head">
+          <h3>👥 Gestión de Clientes</h3>
+          <div class="card-actions">
+            <button class="btn ghost" id="exportCustomers">📊 Exportar</button>
+            <button class="btn primary" id="addCustomer">➕ Nuevo Cliente</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="vip">⭐ VIP</button>
+          <button class="filter-btn" data-filter="active">✅ Activos</button>
+          <button class="filter-btn" data-filter="inactive">⏸️ Inactivos</button>
+          <button class="filter-btn" data-filter="new">🆕 Nuevos</button>
+        </div>
+
+        <!-- Customers Table -->
+        <div class="table-wrap">
+          <table class="customers-table">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Compras</th>
+                <th>Total Gastado</th>
+                <th>Estado</th>
+                <th>Registro</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="customersBody">
+              <!-- Cliente 1 - VIP -->
+              <tr class="customer-row" data-status="vip">
+                <td>
+                  <div class="customer-info">
+                    <img src="https://i.pravatar.cc/48?img=1" alt="Juan Pérez" class="customer-avatar">
+                    <div class="customer-details">
+                      <h4>Juan Pérez</h4>
+                      <span class="customer-id">#CL-001</span>
+                    </div>
+                  </div>
+                </td>
+                <td>juan.perez@email.com</td>
+                <td>+57 300 123 4567</td>
+                <td><span class="badge-number">24</span></td>
+                <td><span class="money">$8.450.000</span></td>
+                <td><span class="status-badge status-vip">⭐ VIP</span></td>
+                <td>15/03/2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="action-btn view-btn" data-toast="👁️ Ver perfil de Juan Pérez">👁️</button>
+                    <button class="action-btn edit-btn" data-toast="✏️ Editar Juan Pérez">✏️</button>
+                    <button class="action-btn msg-btn" data-toast="💬 Enviar mensaje">💬</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Cliente 2 - Activo -->
+              <tr class="customer-row" data-status="active">
+                <td>
+                  <div class="customer-info">
+                    <img src="https://i.pravatar.cc/48?img=5" alt="María García" class="customer-avatar">
+                    <div class="customer-details">
+                      <h4>María García</h4>
+                      <span class="customer-id">#CL-002</span>
+                    </div>
+                  </div>
+                </td>
+                <td>maria.garcia@email.com</td>
+                <td>+57 310 987 6543</td>
+                <td><span class="badge-number">12</span></td>
+                <td><span class="money">$3.200.000</span></td>
+                <td><span class="status-badge status-active">✅ Activo</span></td>
+                <td>22/05/2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="action-btn view-btn" data-toast="👁️ Ver perfil de María García">👁️</button>
+                    <button class="action-btn edit-btn" data-toast="✏️ Editar María García">✏️</button>
+                    <button class="action-btn msg-btn" data-toast="💬 Enviar mensaje">💬</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Cliente 3 - VIP -->
+              <tr class="customer-row" data-status="vip">
+                <td>
+                  <div class="customer-info">
+                    <img src="https://i.pravatar.cc/48?img=8" alt="Carlos López" class="customer-avatar">
+                    <div class="customer-details">
+                      <h4>Carlos López</h4>
+                      <span class="customer-id">#CL-003</span>
+                    </div>
+                  </div>
+                </td>
+                <td>carlos.lopez@email.com</td>
+                <td>+57 320 456 7890</td>
+                <td><span class="badge-number">31</span></td>
+                <td><span class="money">$12.890.000</span></td>
+                <td><span class="status-badge status-vip">⭐ VIP</span></td>
+                <td>10/01/2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="action-btn view-btn" data-toast="👁️ Ver perfil de Carlos López">👁️</button>
+                    <button class="action-btn edit-btn" data-toast="✏️ Editar Carlos López">✏️</button>
+                    <button class="action-btn msg-btn" data-toast="💬 Enviar mensaje">💬</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Cliente 4 - Activo -->
+              <tr class="customer-row" data-status="active">
+                <td>
+                  <div class="customer-info">
+                    <img src="https://i.pravatar.cc/48?img=9" alt="Ana Rodríguez" class="customer-avatar">
+                    <div class="customer-details">
+                      <h4>Ana Rodríguez</h4>
+                      <span class="customer-id">#CL-004</span>
+                    </div>
+                  </div>
+                </td>
+                <td>ana.rodriguez@email.com</td>
+                <td>+57 315 234 5678</td>
+                <td><span class="badge-number">8</span></td>
+                <td><span class="money">$2.150.000</span></td>
+                <td><span class="status-badge status-active">✅ Activo</span></td>
+                <td>05/06/2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="action-btn view-btn" data-toast="👁️ Ver perfil de Ana Rodríguez">👁️</button>
+                    <button class="action-btn edit-btn" data-toast="✏️ Editar Ana Rodríguez">✏️</button>
+                    <button class="action-btn msg-btn" data-toast="💬 Enviar mensaje">💬</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Cliente 5 - Nuevo -->
+              <tr class="customer-row" data-status="new">
+                <td>
+                  <div class="customer-info">
+                    <img src="https://i.pravatar.cc/48?img=14" alt="Luis Martínez" class="customer-avatar">
+                    <div class="customer-details">
+                      <h4>Luis Martínez</h4>
+                      <span class="customer-id">#CL-005</span>
+                    </div>
+                  </div>
+                </td>
+                <td>luis.martinez@email.com</td>
+                <td>+57 318 765 4321</td>
+                <td><span class="badge-number">2</span></td>
+                <td><span class="money">$580.000</span></td>
+                <td><span class="status-badge status-new">🆕 Nuevo</span></td>
+                <td>12/10/2024</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="action-btn view-btn" data-toast="👁️ Ver perfil de Luis Martínez">👁️</button>
+                    <button class="action-btn edit-btn" data-toast="✏️ Editar Luis Martínez">✏️</button>
+                    <button class="action-btn msg-btn" data-toast="💬 Enviar mensaje">💬</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Cliente 6 - Inactivo -->
+              <tr class="customer-row" data-status="inactive">
+                <td>
+                  <div class="customer-info">
+                    <img src="https://i.pravatar.cc/48?img=20" alt="Laura Sánchez" class="customer-avatar">
+                    <div class="customer-details">
+                      <h4>Laura Sánchez</h4>
+                      <span class="customer-id">#CL-006</span>
+                    </div>
+                  </div>
+                </td>
+                <td>laura.sanchez@email.com</td>
+                <td>+57 312 345 6789</td>
+                <td><span class="badge-number">5</span></td>
+                <td><span class="money">$1.200.000</span></td>
+                <td><span class="status-badge status-inactive">⏸️ Inactivo</span></td>
+                <td>18/02/2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="action-btn view-btn" data-toast="👁️ Ver perfil de Laura Sánchez">👁️</button>
+                    <button class="action-btn edit-btn" data-toast="✏️ Editar Laura Sánchez">✏️</button>
+                    <button class="action-btn msg-btn" data-toast="💬 Enviar mensaje">💬</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Cliente 7 - Activo -->
+              <tr class="customer-row" data-status="active">
+                <td>
+                  <div class="customer-info">
+                    <img src="https://i.pravatar.cc/48?img=33" alt="Diego Torres" class="customer-avatar">
+                    <div class="customer-details">
+                      <h4>Diego Torres</h4>
+                      <span class="customer-id">#CL-007</span>
+                    </div>
+                  </div>
+                </td>
+                <td>diego.torres@email.com</td>
+                <td>+57 305 876 5432</td>
+                <td><span class="badge-number">15</span></td>
+                <td><span class="money">$4.750.000</span></td>
+                <td><span class="status-badge status-active">✅ Activo</span></td>
+                <td>30/04/2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="action-btn view-btn" data-toast="👁️ Ver perfil de Diego Torres">👁️</button>
+                    <button class="action-btn edit-btn" data-toast="✏️ Editar Diego Torres">✏️</button>
+                    <button class="action-btn msg-btn" data-toast="💬 Enviar mensaje">💬</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Cliente 8 - VIP -->
+              <tr class="customer-row" data-status="vip">
+                <td>
+                  <div class="customer-info">
+                    <img src="https://i.pravatar.cc/48?img=45" alt="Sofía Ramírez" class="customer-avatar">
+                    <div class="customer-details">
+                      <h4>Sofía Ramírez</h4>
+                      <span class="customer-id">#CL-008</span>
+                    </div>
+                  </div>
+                </td>
+                <td>sofia.ramirez@email.com</td>
+                <td>+57 314 567 8901</td>
+                <td><span class="badge-number">28</span></td>
+                <td><span class="money">$9.320.000</span></td>
+                <td><span class="status-badge status-vip">⭐ VIP</span></td>
+                <td>08/02/2023</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="action-btn view-btn" data-toast="👁️ Ver perfil de Sofía Ramírez">👁️</button>
+                    <button class="action-btn edit-btn" data-toast="✏️ Editar Sofía Ramírez">✏️</button>
+                    <button class="action-btn msg-btn" data-toast="💬 Enviar mensaje">💬</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pagination-info">Mostrando 1-8 de 3,456 clientes</div>
+          <div class="pagination-controls">
+            <button class="page-btn">←</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn">→</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS específico de Clientes -->
+  <script src="../../assets/js/admin-customers.js" defer></script>
+</body>
+</html>
