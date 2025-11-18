@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reportes • CyberTec</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/admin-reports.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="admin-topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo">⚡</span>
+        <div class="brand-text">
+          <strong>CyberTec</strong>
+          <small>Admin Panel</small>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search">
+          <input type="text" placeholder="Buscar reportes..." />
+          <span class="icon">🔎</span>
+        </div>
+
+        <button class="icon-btn" data-tip="Notificaciones">🔔<span class="dot"></span></button>
+        <button class="icon-btn" data-tip="Modo oscuro" id="toggleTheme">🌓</button>
+
+        <div class="avatar">
+          <img src="https://i.pravatar.cc/48?img=12" alt="admin"/>
+          <span class="name">Juan Pablo</span>
+        </div>
+        <a class="logout" href="dashboard.html">Salir</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav">
+        <a class="nav-item" href="dashboard.html">📊 Dashboard</a>
+        <a class="nav-item" href="inventory.html">📦 Inventario</a>
+        <a class="nav-item" href="catalog.html">🛒 Catálogo</a>
+        <a class="nav-item" href="add-product.html">➕ Nuevo Producto</a>
+        <a class="nav-item" href="#">💰 Ventas</a>
+        <a class="nav-item" href="customers.html">👥 Clientes</a>
+        <a class="nav-item active" href="reports.html">📈 Reportes</a>
+        <a class="nav-item" href="#">⚙️ Configuración</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-card">
+          <div class="mini-title">Reportes Generados</div>
+          <div class="mini-value">47 este mes</div>
+        </div>
+        <div class="version">v2.2.0</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Header -->
+      <section class="page-header">
+        <div>
+          <h2>📈 Centro de Reportes</h2>
+          <p>Genera y descarga reportes de ventas, inventario y clientes</p>
+        </div>
+        <button class="btn primary" id="generateReport">➕ Generar Nuevo Reporte</button>
+      </section>
+
+      <!-- Quick Stats -->
+      <section class="quick-stats">
+        <div class="stat-box stat-sales">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <div class="stat-value">$45.890.000</div>
+            <div class="stat-label">Ventas del Mes</div>
+          </div>
+        </div>
+
+        <div class="stat-box stat-products">
+          <div class="stat-icon">📦</div>
+          <div class="stat-info">
+            <div class="stat-value">1,247</div>
+            <div class="stat-label">Productos Vendidos</div>
+          </div>
+        </div>
+
+        <div class="stat-box stat-orders">
+          <div class="stat-icon">🛒</div>
+          <div class="stat-info">
+            <div class="stat-value">342</div>
+            <div class="stat-label">Órdenes Totales</div>
+          </div>
+        </div>
+
+        <div class="stat-box stat-customers">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <div class="stat-value">89</div>
+            <div class="stat-label">Nuevos Clientes</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Report Types -->
+      <section class="card">
+        <div class="card-head">
+          <h3>📋 Tipos de Reportes Disponibles</h3>
+        </div>
+
+        <div class="report-types">
+          <!-- Ventas -->
+          <div class="report-card">
+            <div class="report-icon">💰</div>
+            <h4>Reporte de Ventas</h4>
+            <p>Ventas totales, productos más vendidos y tendencias</p>
+            <div class="report-actions">
+              <button class="btn-report" data-toast="📊 Generando reporte de ventas...">Ver Reporte</button>
+              <button class="btn-download" data-toast="⬇️ Descargando PDF...">PDF</button>
+              <button class="btn-download" data-toast="⬇️ Descargando Excel...">Excel</button>
+            </div>
+          </div>
+
+          <!-- Inventario -->
+          <div class="report-card">
+            <div class="report-icon">📦</div>
+            <h4>Reporte de Inventario</h4>
+            <p>Stock actual, productos críticos y movimientos</p>
+            <div class="report-actions">
+              <button class="btn-report" data-toast="📊 Generando reporte de inventario...">Ver Reporte</button>
+              <button class="btn-download" data-toast="⬇️ Descargando PDF...">PDF</button>
+              <button class="btn-download" data-toast="⬇️ Descargando Excel...">Excel</button>
+            </div>
+          </div>
+
+          <!-- Clientes -->
+          <div class="report-card">
+            <div class="report-icon">👥</div>
+            <h4>Reporte de Clientes</h4>
+            <p>Clientes nuevos, activos, VIP y estadísticas</p>
+            <div class="report-actions">
+              <button class="btn-report" data-toast="📊 Generando reporte de clientes...">Ver Reporte</button>
+              <button class="btn-download" data-toast="⬇️ Descargando PDF...">PDF</button>
+              <button class="btn-download" data-toast="⬇️ Descargando Excel...">Excel</button>
+            </div>
+          </div>
+
+          <!-- Productos -->
+          <div class="report-card">
+            <div class="report-icon">🛒</div>
+            <h4>Reporte de Productos</h4>
+            <p>Catálogo completo, categorías y precios</p>
+            <div class="report-actions">
+              <button class="btn-report" data-toast="📊 Generando reporte de productos...">Ver Reporte</button>
+              <button class="btn-download" data-toast="⬇️ Descargando PDF...">PDF</button>
+              <button class="btn-download" data-toast="⬇️ Descargando Excel...">Excel</button>
+            </div>
+          </div>
+
+          <!-- Financiero -->
+          <div class="report-card">
+            <div class="report-icon">💳</div>
+            <h4>Reporte Financiero</h4>
+            <p>Ingresos, gastos, ganancias y balance general</p>
+            <div class="report-actions">
+              <button class="btn-report" data-toast="📊 Generando reporte financiero...">Ver Reporte</button>
+              <button class="btn-download" data-toast="⬇️ Descargando PDF...">PDF</button>
+              <button class="btn-download" data-toast="⬇️ Descargando Excel...">Excel</button>
+            </div>
+          </div>
+
+          <!-- Marketing -->
+          <div class="report-card">
+            <div class="report-icon">📢</div>
+            <h4>Reporte de Marketing</h4>
+            <p>Campañas, conversiones y retorno de inversión</p>
+            <div class="report-actions">
+              <button class="btn-report" data-toast="📊 Generando reporte de marketing...">Ver Reporte</button>
+              <button class="btn-download" data-toast="⬇️ Descargando PDF...">PDF</button>
+              <button class="btn-download" data-toast="⬇️ Descargando Excel...">Excel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Reports -->
+      <section class="card">
+        <div class="card-head">
+          <h3>📄 Reportes Recientes</h3>
+          <button class="btn ghost" id="clearHistory">🗑️ Limpiar Historial</button>
+        </div>
+
+        <div class="recent-reports">
+          <div class="recent-item">
+            <div class="recent-icon">💰</div>
+            <div class="recent-info">
+              <h4>Reporte de Ventas - Octubre 2024</h4>
+              <p>Generado el 01/11/2024 a las 10:30 AM</p>
+            </div>
+            <div class="recent-actions">
+              <button class="action-btn" data-toast="👁️ Abriendo reporte...">👁️ Ver</button>
+              <button class="action-btn" data-toast="⬇️ Descargando...">⬇️ Descargar</button>
+            </div>
+          </div>
+
+          <div class="recent-item">
+            <div class="recent-icon">📦</div>
+            <div class="recent-info">
+              <h4>Reporte de Inventario - Semanal</h4>
+              <p>Generado el 28/10/2024 a las 3:15 PM</p>
+            </div>
+            <div class="recent-actions">
+              <button class="action-btn" data-toast="👁️ Abriendo reporte...">👁️ Ver</button>
+              <button class="action-btn" data-toast="⬇️ Descargando...">⬇️ Descargar</button>
+            </div>
+          </div>
+
+          <div class="recent-item">
+            <div class="recent-icon">👥</div>
+            <div class="recent-info">
+              <h4>Reporte de Clientes VIP - Q3 2024</h4>
+              <p>Generado el 25/10/2024 a las 9:00 AM</p>
+            </div>
+            <div class="recent-actions">
+              <button class="action-btn" data-toast="👁️ Abriendo reporte...">👁️ Ver</button>
+              <button class="action-btn" data-toast="⬇️ Descargando...">⬇️ Descargar</button>
+            </div>
+          </div>
+
+          <div class="recent-item">
+            <div class="recent-icon">💳</div>
+            <div class="recent-info">
+              <h4>Reporte Financiero Mensual</h4>
+              <p>Generado el 20/10/2024 a las 2:45 PM</p>
+            </div>
+            <div class="recent-actions">
+              <button class="action-btn" data-toast="👁️ Abriendo reporte...">👁️ Ver</button>
+              <button class="action-btn" data-toast="⬇️ Descargando...">⬇️ Descargar</button>
+            </div>
+          </div>
+
+          <div class="recent-item">
+            <div class="recent-icon">🛒</div>
+            <div class="recent-info">
+              <h4>Reporte de Productos Más Vendidos</h4>
+              <p>Generado el 15/10/2024 a las 11:20 AM</p>
+            </div>
+            <div class="recent-actions">
+              <button class="action-btn" data-toast="👁️ Abriendo reporte...">👁️ Ver</button>
+              <button class="action-btn" data-toast="⬇️ Descargando...">⬇️ Descargar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Report Generator -->
+      <section class="card">
+        <div class="card-head">
+          <h3>⚙️ Generador de Reportes Personalizados</h3>
+        </div>
+
+        <div class="custom-generator">
+          <div class="generator-form">
+            <div class="form-group">
+              <label>Tipo de Reporte</label>
+              <select class="form-input">
+                <option>Ventas</option>
+                <option>Inventario</option>
+                <option>Clientes</option>
+                <option>Productos</option>
+                <option>Financiero</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Rango de Fechas</label>
+              <select class="form-input">
+                <option>Última semana</option>
+                <option>Último mes</option>
+                <option>Últimos 3 meses</option>
+                <option>Último año</option>
+                <option>Personalizado</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Formato de Exportación</label>
+              <select class="form-input">
+                <option>PDF</option>
+                <option>Excel (XLSX)</option>
+                <option>CSV</option>
+                <option>JSON</option>
+              </select>
+            </div>
+
+            <button class="btn success btn-generate" data-toast="✅ Generando reporte personalizado...">
+              ✅ Generar Reporte
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS específico de Reportes -->
+  <script src="../../assets/js/admin-reports.js" defer></script>
+</body>
+</html>
